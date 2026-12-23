@@ -1,20 +1,23 @@
 {
-  "last_session_id": "session_01CXusP9Ct9R7eg25YLcY7R7",
-  "last_timestamp": "2026-11-23T08:00:00Z",
-  "current_focus": "Game-mechanics program: the bridge track (GM-B0 to B8b) is merged, reviewed as a whole and frozen until A1 has run. Simulator rungs GM-S0..S7 wait for v2.1.0.",
+  "last_session_id": "local-completion-plan-20261222",
+  "last_timestamp": "2026-12-23T02:13:56Z",
+  "current_focus": "Local completion plan proposed; awaiting maintainer approval. The bridge stays frozen until A1 has run; simulator rungs GM-S0..S7 wait for v2.1.0.",
   "resume_pointers": {
-    "current_task": "Nothing to plan until A1 is recorded; then GM-S0 (preset seam) gets its OpenSpec change and task plan",
+    "current_task": "Maintainer review of kb/specs/20261222-local-completion-plan.md, then Sprint 0",
     "blocked_on": [
-      "Maintainer: T0b, then A1 and A1-R on the GPU machine (v2.1; the release gate)",
+      "Maintainer: approve the plan; Sprint 0 machine steps",
+      "Maintainer: merge PR #184 and tag the release candidate, then A1 and A1-R",
       "Maintainer: the live checklist in docs/LIVE_CIV6.md; attacks and the war check first, after B9",
       "Maintainer: cut-over, civ6az-agent, W&B key revocation; deleting merged remote branches"
     ],
     "next_steps": [
+      "Sprint 1: guard interpreter probe and distributed dry-run bound",
       "After v2.1.0: OpenSpec change and task plan for GM-S0",
       "v2.2 (local loop L0-L6) at its sprint planning"
     ]
   },
   "context_files": [
+    "kb/specs/20261222-local-completion-plan.md",
     "kb/handoffs/20261123-planning-to-devsqe-bridge-closeout.md",
     "docs/LIVE_CIV6.md",
     "kb/specs/20261119-game-mechanics-gap-register.md",
