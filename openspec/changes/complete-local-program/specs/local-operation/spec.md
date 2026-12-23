@@ -70,3 +70,7 @@ network.
 #### Scenario: The game reports a blocker the bridge does not support
 - **WHEN** a live game stops at an end-of-turn blocker the bridge cannot answer
 - **THEN** the run is recorded as stopped at that turn with the blocker's name
+
+#### Scenario: A person closes a pop-up during the run
+- **WHEN** someone acts in the game window to let a live run continue
+- **THEN** the result records the intervention and is not described as unattended

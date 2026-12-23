@@ -34,6 +34,9 @@ step only the maintainer can do.
 
 ## 5. Sprint 4: live bridge blockers
 - [ ] 5.1 Lift the bridge freeze once A1 has run
+- [ ] 5.1a Failing test first: a state timeout raised by the socket transport is retried by the agent loop (it catches `file_bridge.StateTimeoutError`; `log_tailer` raises its own class)
+- [ ] 5.1b Modal pop-ups (natural wonder, advisor tip): detect and close them, or report them as a named blocker
+- [ ] 5.1c An agent that starts after the mod's 30 s command window is heard in the same turn, or is told why not
 - [ ] 5.2 Answer the pantheon blocker; list every other blocker met
 - [ ] 5.3 Finish `fix-bridge-fail-closed` 3.2 (live hostile combat)
 - [ ] 5.4 Scripted policy: 100 live turns with no unsupported blocker

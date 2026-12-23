@@ -39,6 +39,19 @@ three passed when rerun on a quieter machine; load is the likely cause, not a pr
 Lint, types, coverage, cloud, security and end-to-end suites were not run locally. CI on
 `dev` is green for its required checks.
 
+### Live run reported the same day
+
+Another session played `dev` at `b9815abd` in the real game over the socket, with random weights. These are
+its reported results; no evidence bundle is committed.
+
+- 72 commands sent and answered: 56 accepted, 16 refused, all `END_TURN_BLOCKED`. Turns 1 to 11 ended.
+- The first run crashed on a state timeout. The cause is confirmed in the code: `agent_loop.py` catches the
+  file transport's `StateTimeoutError`, and the socket path raises a different class of the same name.
+- Two modal pop-ups froze the turn until closed by hand, so the run was not unattended.
+- The mod stops listening about 30 s after a turn starts; an agent started later waits for the next turn.
+
+These come before the pantheon blocker in Sprint 4.
+
 ## 3. Sprints and gates
 
 Sprints end at a gate, not on a date.
