@@ -10,6 +10,8 @@ step only the maintainer can do.
 - [ ] 1.4 Build the pinned development environment there; record `pip freeze`
 - [ ] 1.5 Unset cloud variables in the run shell; confirm no search override is set
 - [ ] 1.6 Maintainer: pause automatic restarts and sleep for the run window
+- [ ] 1.7 Record the operator checks the probe does not make: every sync client on the machine and the folders it manages, with the data root outside all of them; restarts paused until after the run window; sleep off
+- [ ] 1.8 Pin both A1 cards locally to a merged `dev` commit that carries the registration in force, run `--probe` on each, then restore the placeholder; do not commit the edit
 
 ## 2. Sprint 1: green local baseline
 - [ ] 2.1 Failing test first: the guard with a `python3` that never returns
@@ -21,11 +23,14 @@ step only the maintainer can do.
 
 ## 3. Sprint 2: first learning verdict (v2.1.0)
 - [ ] 3.1 Maintainer: merge the `dev` to `qa` promotion and tag the release candidate
-- [ ] 3.2 Probe both cards; readiness check passes
+- [ ] 3.2 Pin both cards locally to the release candidate's commit (not committed); probe both; repeat and record the 1.7 checks
 - [ ] 3.3 Run A1 (980 games), uninterrupted; commit the evidence whatever the verdict
-- [ ] 3.4 Run A1-R (980 games) if A1 passes; A1-P if A1 fails
-- [ ] 3.5 Build and verify the release bundle
-- [ ] 3.6 Maintainer: release v2.1.0
+- [ ] 3.4 Whatever the verdict, check the T1/T2 trigger with `scripts/check_learning_trend.py` and record it
+- [ ] 3.5 Run A1-R (980 games) if A1 passes
+- [ ] 3.6 Build and verify the release bundle
+- [ ] 3.7 Maintainer: release v2.1.0
+- [ ] 3.8 If T1 or T2 fired: register the Option E ablation on its own (run B first), then run it. Does not hold up 3.7
+- [ ] 3.9 If A1 failed, or was inconclusive with no trigger: register A1-P on its own, then run it (after 3.8 if that applies). Consider a larger run only after this
 
 ## 4. Sprint 3: a loop that can promote (v2.2)
 - [ ] 4.1 Horizon decision by LF-B2 (60 turns, then 100, else LF-B4)

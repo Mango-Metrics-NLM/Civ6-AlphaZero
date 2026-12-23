@@ -58,7 +58,7 @@ Sprints end at a gate, not on a date.
 
 | Sprint | Goal | Entry | Exit gate |
 |---|---|---|---|
-| 0 | Workstation ready | Plan approved | Probe passes on the registered devices, or CPU is re-registered |
+| 0 | Workstation ready | Plan approved | Both cards, pinned locally, pass `--probe` on the registered devices, or CPU is re-registered; the operator checks are recorded |
 | 1 | Green local baseline | Sprint 0 | `make verify` passes on pinned versions |
 | 2 | Learning verdict, v2.1.0 | Sprint 1 | Evidence verifier passes; release tagged |
 | 3 | Loop that can promote, v2.2 | v2.1.0 | Draw rule met; one loop run committed |
@@ -67,15 +67,34 @@ Sprints end at a gate, not on a date.
 
 Task lists with checkboxes live in the change's `tasks.md`.
 
+**Pinning the cards.** Both A1 cards are committed with an all-zero `sha`, which `run_card` refuses even
+for `--probe`. For the Sprint 0 probe, set `sha` locally to a merged `dev` commit that carries the
+registration in force, then put the placeholder back. After the release candidate is tagged (task 3.1),
+set it to that commit and probe again. Neither edit is committed.
+
 ### Branches after A1
 
 | A1 | A1-R | Next |
 |---|---|---|
 | PASS | PASS | Learning may be claimed; go to Sprint 3 |
 | PASS | FAIL or inconclusive | No claim; publish both; diagnose before any new registration |
-| FAIL | not run | Run A1-P (PUCT, same seed), then diagnose by layer: targets, value, policy, search |
-| Inconclusive | not run | Publish; decide whether a larger registered run is worth it |
+| FAIL | not run | Publish; follow the order below |
+| Inconclusive | not run | Publish; follow the order below; only then consider a larger registered run |
 | VOID | n/a | Follow "After a VOID" in `docs/EVALUATION.md` section 7.1 |
+
+Section 7.1 fixes the order of the follow-up experiments:
+
+1. **Check the target-sharpness trigger (T1, T2)** once A1 finishes, whatever its verdict.
+   `scripts/check_learning_trend.py` reports it.
+2. **If either fires, the Option E ablation is the next new experiment.** Run B (sigma in halving) goes
+   first; run C only if the maintainer has chosen its normalisation.
+3. **If neither fires,** a FAIL or inconclusive A1 is diagnosed through A1-P (PUCT, same seed) first.
+   After a FAIL, A1-P runs in either case; if the trigger fired, it follows Option E.
+4. **Then** diagnose by layer (targets, value, policy, search), and only then consider a larger run.
+
+Option E, A1-P and any larger run are each registered on their own before they start, at 1,000 games or
+fewer. A1-R is already registered, so after a PASS this plan runs it before Option E; section 7.1 does
+not order those two. None of these follow-ups holds up v2.1.0, which can ship with the claim withheld.
 
 ## 4. What each role asked for
 
@@ -107,11 +126,11 @@ world congress are the likely next ones; that list is domain knowledge, not meas
 
 | Requirement (`local-operation`) | Tasks | Acceptance check |
 |---|---|---|
-| Workstation is ready | 1.1 to 1.6, 3.2 | `run_card --probe` on both cards |
+| Workstation is ready | 1.1 to 1.8, 3.2 | `run_card --probe` on both cards, plus the recorded operator checks (sync roots, restarts, sleep) |
 | Local baseline is green | 1.4, 2.5 | `make verify` |
 | Guard answers within its limit | 2.1, 2.2 | New governance test with a hanging `python3` |
 | Smoke tests are bounded | 2.3, 2.4 | Timed distributed dry run |
-| Completion by level and evidence | 3.3 to 3.6, 4.3 | `scripts/verify_release_evidence.py` |
+| Completion by level and evidence | 3.3 to 3.7, 4.3 | `scripts/verify_release_evidence.py` |
 | Live play only for a trained policy | 5.2 to 6.3 | Committed live transcript |
 
 ## 7. Risks
