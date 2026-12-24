@@ -1,5 +1,12 @@
 # Planning Log
 
+## 2026-12-22 - Local completion plan for one workstation (proposed)
+- **Session:** local-completion-plan-20261222
+- **Focus:** What complete means on one local machine, and the order of the remaining work. `dev` was tested on the maintainer's Windows machine first.
+- **Decisions:** None yet; the plan awaits maintainer approval. It proposes levels C0 to C4, restoring the GPUs with CPU as the fallback, and a time-boxed policy-interface spike after A1.
+- **Output:** `kb/specs/20261222-local-completion-plan.md`; `openspec/changes/complete-local-program`.
+- **Next:** Maintainer: approve or amend the plan, then Sprint 0. DEV-SQE: the guard's interpreter probe (tasks 2.1, 2.2).
+
 ## 2026-11-23 - The bridge track reviewed as a whole, closed out and frozen
 - **Session:** session_01CXusP9Ct9R7eg25YLcY7R7
 - **Focus:** After GM-B8b merged, the maintainer asked for an objective team review. Five roles (product owner, scrum master, architect, ML scientist, AI engineer) reviewed the whole track in parallel; the plan was rewritten from their findings and approved.
