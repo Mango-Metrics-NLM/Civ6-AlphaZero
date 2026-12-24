@@ -68,6 +68,15 @@ dev = [
     # alpha_zero/hexcrystal/hub_mixin.py reports as uncovered.
     "huggingface_hub>=0.26,<1.0",
     "safetensors>=0.4",
+    # Mirrors the `sdk` extra, so CI can import and test src/.
+    "pydantic>=2.0.0",
+    "structlog>=23.0.0",
+]
+# The experimental Strategic Planning SDK in src/ (charter carve-out CO-1).
+# Run from a checkout: src/ is not part of the published package.
+sdk = [
+    "pydantic>=2.0.0",
+    "structlog>=23.0.0",
 ]
 gcp = [
     "google-cloud-aiplatform>=1.40.0",
@@ -155,6 +164,7 @@ all = [
     "alpha_zero[hub]",
     "alpha_zero[datasets]",
     "alpha_zero[spaces]",
+    "alpha_zero[sdk]",
 ]
 
 
