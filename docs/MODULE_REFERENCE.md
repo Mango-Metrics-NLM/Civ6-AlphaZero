@@ -5,7 +5,7 @@ referenced by `README.md` and `CLAUDE.md` SECTION 7. Update it whenever a submod
 or removed.
 
 - **As of:** v2.0.1, 2026-11-25 (`monitoring/wandb_compat.py` extracted from `mlflow_logger.py`, `run_enhanced_training.py` helpers decomposed, `local_muzero_launcher.py` `shell=False` hardening, and `check_release_readiness.py` gate)
-- **Submodule count:** 31
+- **Submodule count:** 32
 - **Counting method:** recursive `*.py` files, excluding `__pycache__`
   (`find alpha_zero/<mod> -name '*.py' -not -path '*__pycache__*' | wc -l`).
 
@@ -33,6 +33,7 @@ or removed.
 | `storage` | 9 | Storage backends (local/GCS), streaming replay buffer, factory |
 | `tournament` | 9 | ELO rating, matchmaking, analysis, tournament telemetry |
 | `web` | 12 | FastAPI + WebSocket game UI: routes, static assets |
+| `strategic` | 21 | **Experimental, not used by training** (charter CO-1): multi-objective planner with Pareto MCTS, four toy policy environments, scenarios and decision traces |
 | `rules` | 10 | Game rule sets as data: frozen integer-only specs, a strict YAML loader, a structural validator, queries, index registry and hash-pinned built-ins; a zero-game pacing model (`pacing.py`) and an importer that turns a GameInfo table export into a rule set outside the repository (`gameinfo.py`). CLI: `python -m alpha_zero.rules validate\|hash\|pace\|import-gameinfo`. A leaf package; no environment uses it yet (`docs/GAME_RULES.md`) |
 | `gameplay` | 8 | Gameplay systems: combat, economy, fog of war, terrain, city growth, victory (no tech tree yet; one is planned as GM-S2) |
 | `human_interface` | 4 | Human gameplay interface |

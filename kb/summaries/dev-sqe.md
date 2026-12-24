@@ -1,5 +1,14 @@
 # DEV-SQE Log
 
+## 2026-12-24 - Strategic Planning SDK brought up to date (branch `claude/project-thread-gpzxrw`)
+- **Session:** strategic-sdk-update-20261224
+- **Task:** Merge PR 49 (which contains PR 32) onto `dev`, resolve its review comments, isolate it, and propose charter carve-out CO-1. OpenSpec `add-experimental-strategic-sdk`.
+- **Files Changed:** `src/`, `alpha_zero/strategic/`, their configs and tests, `pyproject.toml` extras, charter, docs. No existing `alpha_zero/` code changed.
+- **Tests:** 16,866 unit, sanity, integration and cloud tests pass and 5 fail; 1,465 smoke, script, e2e and security tests pass and 9 fail. The same 14 fail on plain `dev` on this Windows PC (missing `.env`, MLflow file store, encoder upload dry run). Three planted defects caught. The shell-guard tests, the bandit scan and the global coverage gate were not completed here; CI is the gate.
+- **Found:** SDK search credited a win to the wrong player, so it avoided winning moves; it also assumed one action per turn.
+- **Status:** blocked on the maintainer's decision on CO-1.
+- **Next:** on ratification, close PRs 32 and 49 as superseded.
+
 ## 2026-11-23 - GM-B9 and GM-B10: the mod refuses where it cannot ask (branch `claude/gm-b9-fail-closed`)
 - **Session:** session_01CXusP9Ct9R7eg25YLcY7R7
 - **Task:** Gap rows B9 and B10, from the five-role review of the bridge track; approved by the maintainer with the close-out plan. OpenSpec `fix-bridge-fail-closed`.
@@ -174,17 +183,3 @@
 - **Tests:** at `68b6c5c`: unit 10,468 passed; regression + governance + scripts + security 1,927; integration + e2e + cloud + smoke + sanity + inference 1,559. Eight failures, all also failing on the base commit in this container (`.env`, Google credentials, running as root). ruff, format and mypy (345 files) clean; validators, debt ratchet (no baseline change) and gitleaks clean; coverage on changed modules 90–100% (path-based; CI is the gate for the global figure). Every new gate has a recorded negative control.
 - **Status:** complete; handed to Pre-PR. **Nothing on this path has run on a GPU or on Windows.**
 - **Next:** maintainer, on the GPU machine: `run_card.py configs/run_cards/t0b.yaml --probe`, then the T0b card (its `determinism` invocation must report `REPRODUCED`), then `a1_protocol calibrate` with `--throughput` and `--arena-throughput`; the slot fill-in and card `sha` pin are one PR through `a1-reregister`. Open: the release verifier does not yet read the reproduction-compare record; the torch wheel hash is not recorded.
-
-## 2026-11-12 - Local-first v2.1 implementation (T0a–T16, T18; PR #135)
-- **Session:** session_9a6019a1-f6d9-4e79-9f63-04002716a56d
-- **Task:** Implemented every v2.1 task of `kb/specs/20261111-local-first-and-branching-plan.md` except T17 (the maintainer-gated release). The work was run subagent-driven: per task, an implementer, an independent task review and fix rounds until approved, then a whole-branch review with one fix wave and a re-review (READY TO FINISH).
-  - Branching and harness: game cap (T5), data root and pinned env (T1), GCP isolation (T2), run cards (T1b), charter amendment A-1 (T3a), R1 guard (T4), R2 Branch Direction, rulesets and release gates (T6), R3 docs (T3).
-  - Science: move mask (T7), Gumbel budget (T8), bootstrap and provenance (T9), eval decoupling and diagnostics (T10), benchmark evidence producer (T11), A5/A12/A17 memos and probe (T12), EVALUATION.md section 7.1 registration (T13).
-  - Release and security: release-evidence verifier and job (T14), role subagents and guards (T15), loopback defaults (T16), forced-win oracle over batch/MuZero (T18).
-- **Files Changed:** 98 commits, 235 files (+38,630 / −1,163) on `claude/local-deployment-branching-plan-51a0cb`; 57 test files added or changed.
-- **Tests:** `make verify` (Git Bash, worktree on PYTHONPATH) at 2a54941:
-  - green: lint, ruff format (pinned 0.15.8), unit 8,809 passed, governance 767, coverage 89.82% (gate 85), cloud floor 60.0% (58), gitleaks clean, LLM eval PASS.
-  - environment-only failures: mypy 23 errors from local numpy/jax stubs (CI Lint & Type Check green), and `test_seed_is_stable_across_processes` (the subprocess imports the main checkout's editable install).
-  - Final fix wave verified by focused suites (1,879 passed; the 7 failures are local `.env`/Windows-path issues) and by the re-review (483 passed).
-- **Status:** complete; draft PR #135 open, all commits pushed (head 825e5c3); CI green except Branch Direction, which fails closed until the judge reaches the default branch at cut-over step 5.
-- **Next:** maintainer — review and merge PR #135, cut-over (`scripts/maintainer/branch_cutover.sh`), create `civ6az-agent`, live-guard probe in a fresh session, A5/A12 decision (Option A registered), T0b card then fill the section 7.1 slots, then A1/A1-R (T17). Follow-ups: MuZero sign defect (CLAUDE.md §5.3, CONFIRM-FIRST), coordinator pricing (CONFIRM-FIRST), M-9 release-time re-verification (OpenSpec task 5.7).
