@@ -59,6 +59,7 @@ walkthrough is a welcome contribution.
 | Doc | What it is | Audience | Status | Last verified |
 |-----|------------|----------|--------|---------------|
 | [`MODULE_REFERENCE.md`](MODULE_REFERENCE.md) | The `alpha_zero/` module inventory, one row per subpackage (gated by `check_doc_sync` D2). | contributor | Reference | 2026-11-25 |
+| [`sdk-spec-reference.md`](sdk-spec-reference.md) | Original specification of the experimental Strategic Planning SDK (`src/`). Not used by training; charter CO-1. | contributor | Reference | 2026-12-24 |
 | [`architecture/README.md`](architecture/README.md) | Entry to the architecture tree (C4 model + ADRs). | contributor | Reference | 2026-07-25 |
 | [`NAMING_CONVENTIONS.md`](NAMING_CONVENTIONS.md) | Environment variables, image tags and GCS path conventions. | operator | Reference | 2026-02-20 |
 | [`model_cards/README.md`](model_cards/README.md) | Index of model cards and what a card must state. | user | Reference | 2026-11-10 |

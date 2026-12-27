@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Experimental Strategic Planning SDK: the `src/` tree and `alpha_zero/strategic/` (from pull requests 32 and 49), with a new `sdk` extra. Training, evaluation and the Civ6 bridge do not use it, and a test enforces that. It relies on charter carve-out CO-1, which is proposed until the maintainer merges it.
+
 ## [2.1.0] - 2026-11-26
 
 Dual-GPU T0b calibration, live Steam Civ6 41-turn baseline & GM-B11 census, branch-flow hardening, and bridge decomposition; the registered A1 / A1-R evaluation verdict is recorded in [docs/evidence/release_v2_1_0/report.md](docs/evidence/release_v2_1_0/report.md).

@@ -24,7 +24,8 @@ trained agents to play a live, unmodified Civilization VI through a Lua-mod/Fire
 bridge. It serves a single maintainer-researcher. Its two hardest boundaries: it **never
 trains against the real Civ6 game** (MicroCiv is the sole training environment, NG-1),
 and the **core learning loop never depends on an LLM** (all LLM guidance is opt-in,
-default-off, and fail-safe, NG-2). The charter has **0 active carve-outs** against a
+default-off, and fail-safe, NG-2). The charter has **0 active carve-outs** (one,
+CO-1, is proposed) against a
 budget of 2 per non-goal across 7 non-goals; the last full charter review was
 **2026-07-13** (initial ratification). Execution detail lives in `ROADMAP.md` (Now / Next / Later); this
 document defines intent, boundaries, and invariants only.
@@ -90,7 +91,7 @@ counted against these IDs.
 | NG-3 | The system does not modify Civ6 game rules or content | ACTIVE | 0 / 2 |
 | NG-4 | No workflow requires a GPU | ACTIVE | 0 / 2 |
 | NG-5 | No new Weights & Biases instrumentation | ACTIVE | 0 / 2 |
-| NG-6 | This is not a general-purpose game-AI framework | ACTIVE | 0 / 2 |
+| NG-6 | This is not a general-purpose game-AI framework | ACTIVE | 0 / 2 (CO-1 proposed; 1 / 2 once ratified) |
 | NG-7 | No unattended large-scale or paid runs | ACTIVE | 0 / 2 |
 
 Rationale per non-goal:
@@ -120,6 +121,26 @@ Rationale per non-goal:
   confirmation (enforced per Invariant 6: runner caps; approval refs are recorded, not
   verified, so approval is a process rule); the v1.2.0 production run that wasted ~$28.55 producing
   zero promotions is the standing justification.
+
+> **Carve-out CO-1 (deliberate amendment — PROPOSED 2026-12-24, pending ratification by the
+> maintainer per §7.5, against NG-6): Experimental Strategic Planning SDK.**
+> The repository may contain one domain-agnostic planning experiment, made of the `src/` tree
+> and the `alpha_zero/strategic/` package with their configs, tests and docs (from PRs 32 and
+> 49). It may include small non-Civ6 environments (resource allocation, supply chain, climate,
+> pandemic and mini-games) that exercise the planner.
+> Constraints (all required):
+> - **Bounding** — It is an experiment, not a product or a supported API. It makes no strength
+>   or real-world decision-support claims, and this does not admit any other framework, domain
+>   SDK, or the Unciv and chess directions.
+> - **Mechanism** — It is separate code. No training, evaluation, bridge or deployment module may
+>   import it (`tests/unit/core/test_sdk_isolation.py`), and it changes no existing one. It may
+>   use MicroCiv only through its adapter. `src/` is not part of the published package.
+> - **Safety/audit** — Nothing runs it by default. It needs no GPU, LLM, cloud service or network
+>   access, and it must pass the repository's lint, test, coverage and debt gates.
+> - **Sequencing** — It may not take priority over or block the local completion program (C0–C3).
+>   At the next full charter review it is either rewritten into scope or removed.
+>
+> This remains a bounded exception; every other §3 non-goal still stands.
 
 ## 4. Invariants (must not drift — enforce in review)
 
@@ -278,10 +299,10 @@ relaxes a non-goal is a carve-out, whatever it is called.
 
 | CO | Date | NG | Title | Ratified by | Status |
 |----|------|----|-------|-------------|--------|
-| — | — | — | *(none yet)* | — | — |
+| CO-1 | 2026-12-24 | NG-6 | Experimental Strategic Planning SDK | — | **PROPOSED — pending maintainer ratification** (merge of this PR) |
 
-**Budget state:** 0 active carve-outs / 7 non-goals · last 90-day window: 0
-ratifications · last full review: 2026-07-13 (initial ratification).
+**Budget state:** 0 active carve-outs / 7 non-goals (1 once CO-1 is ratified) · last 90-day window: 0
+ratifications (1 once CO-1 is ratified) · last full review: 2026-07-13 (initial ratification).
 
 ### Charter Amendment Log (sibling of the carve-out ledger; §7.6)
 

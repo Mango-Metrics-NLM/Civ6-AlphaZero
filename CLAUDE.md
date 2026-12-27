@@ -860,7 +860,7 @@ Civ6-AlphaZero/
 └── CLAUDE.md                    # This file
 ```
 
-> **Authoritative module list:** `alpha_zero/` has **31 submodules** as of 2026-11-19.
+> **Authoritative module list:** `alpha_zero/` has **32 submodules** as of 2026-12-24.
 > File counts above are recursive `*.py` counts (excluding `__pycache__`). The
 > single source of truth — one row per submodule with responsibility — lives in
 > [`docs/MODULE_REFERENCE.md`](docs/MODULE_REFERENCE.md); update it when adding/removing modules.
@@ -1713,6 +1713,6 @@ This file is gitignored and never committed.
 
 ---
 
-*Last updated: 2026-11-25*
+*Last updated: 2026-12-24*
 *Version: v2.0.1 (public-release readiness: honest public surface, public-readiness and evidence gates, evaluation protocol)*
 *Current Focus: M4 (ROADMAP.md) — v2.1 local-first T0b/A1 readiness, GM-B0..B8b bridge built and frozen until A1 has run (status: docs/LIVE_CIV6.md), pre-PR governance & dual-GPU AQA hardening. Governance: PROJECT_CHARTER.md*
